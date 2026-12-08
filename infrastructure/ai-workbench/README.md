@@ -1,3 +1,23 @@
-# Academy AI Workbench
+## AI Development Workbench
 
-Docker-based local AI agent environment with Aider, Claude Code, Open WebUI, and Ollama integration.
+The Academy Framework includes a containerized AI development
+environment.
+
+Location:
+
+infrastructure/ai-workbench
+
+Features:
+
+- Aider
+- Claude Code
+- Open WebUI
+- Ollama Integration
+- GitHub CLI
+- Repository Mounting
+
+Start:
+
+```bash
+cd infrastructure/ai-workbench
+docker compose up -d

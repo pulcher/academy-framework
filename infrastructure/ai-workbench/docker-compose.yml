@@ -12,8 +12,18 @@ services:
       OPENAI_API_KEY: ${OPENAI_API_KEY}
       GITHUB_TOKEN: ${GITHUB_TOKEN}
     volumes:
-      - ./repos:/workspace/repos
+      # Academy Framework Repository
+      - ../../:/workspace/academy-framework
+
+      # Workbench Data
       - ./data:/workspace/data
+
+      # Optional Git Config
+      - ${USERPROFILE}/.gitconfig:/home/developer/.gitconfig:ro
+
+      # Optional SSH Keys
+      - ${USERPROFILE}/.ssh:/home/developer/.ssh:ro
+
     extra_hosts:
       - "host.docker.internal:host-gateway"
     working_dir: /workspace

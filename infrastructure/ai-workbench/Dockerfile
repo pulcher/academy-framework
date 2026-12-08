@@ -13,6 +13,8 @@ RUN npm install -g @anthropic-ai/claude-code
 
 RUN useradd -ms /bin/bash developer
 
+RUN git config --system --add safe.directory '*'
+
 USER developer
 WORKDIR /workspace
 CMD ["/bin/bash"]
