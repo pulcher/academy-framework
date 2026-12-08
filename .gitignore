@@ -9,3 +9,16 @@ site/
 .idea/
 
 *.log
+
+# AI Workbench Runtime Data
+infrastructure/ai-workbench/data/*
+!infrastructure/ai-workbench/data/.gitkeep
+
+# Open WebUI
+infrastructure/ai-workbench/data/webui/*
+
+# Ollama Models
+infrastructure/ai-workbench/data/ollama/*
+
+# Aider State
+infrastructure/ai-workbench/data/aider/*
