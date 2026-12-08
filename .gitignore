@@ -22,3 +22,12 @@ infrastructure/ai-workbench/data/ollama/*
 
 # Aider State
 infrastructure/ai-workbench/data/aider/*
+
+# AI Workbench Runtime Data
+infrastructure/ai-workbench/data/ollama/*
+infrastructure/ai-workbench/data/webui/*
+infrastructure/ai-workbench/data/code-server/*
+
+!infrastructure/ai-workbench/data/ollama/.gitkeep
+!infrastructure/ai-workbench/data/webui/.gitkeep
+!infrastructure/ai-workbench/data/code-server/.gitkeep

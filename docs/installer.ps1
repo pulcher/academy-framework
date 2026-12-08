@@ -83,6 +83,10 @@ function Test-Executable {
     )
 }
 
+function Test-WindowsOS {
+    return $env:OS -eq "Windows_NT"
+}
+
 function Refresh-Environment {
 
     $MachinePath =
@@ -167,6 +171,25 @@ function Test-Ollama {
 
 function Test-Aider {
     return (Test-Executable "aider")
+}
+
+function Test-WSL {
+
+    $Feature = Get-CimInstance `
+        -ClassName Win32_OptionalFeature `
+        -Filter "Name='Microsoft-Windows-Subsystem-Linux'"
+
+    if ($Feature.InstallState -eq 1) {
+        return $true
+    }
+
+    if (-not (Test-Executable "wsl.exe")) {
+        return $false
+    }
+
+    $Version = (wsl.exe --version 2>$null | Out-String) -replace "`0", ""
+
+    return $LASTEXITCODE -eq 0 -and $Version -match "(?m)^WSL version:"
 }
 
 function Test-VSCode {
@@ -264,6 +287,23 @@ function Install-Aider {
 
         Refresh-Environment
     }
+}
+
+function Ensure-WSL {
+
+    if (-not (Test-WindowsOS) -or (Test-WSL)) {
+        return
+    }
+
+    Write-Host "Installing Windows Subsystem for Linux..."
+
+    wsl.exe --install --no-distribution
+
+    if ($LASTEXITCODE -ne 0) {
+        throw "WSL installation failed with exit code $LASTEXITCODE."
+    }
+
+    throw "WSL was installed. Restart Windows, then run the installer again."
 }
 
 function Install-Model {
@@ -482,6 +522,8 @@ try {
     }
 
     Write-Section "Academy Framework Setup"
+
+    Ensure-WSL
 
     Install-Git
     Install-VSCode

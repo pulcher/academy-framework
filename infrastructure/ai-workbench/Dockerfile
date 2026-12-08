@@ -1,20 +1,38 @@
-FROM ubuntu:24.04
+FROM lscr.io/linuxserver/code-server:latest
 
-ENV DEBIAN_FRONTEND=noninteractive
+USER root
 
 RUN apt-get update && apt-get install -y \
-    curl wget git gh vim tmux htop tree jq unzip zip build-essential \
-    python3 python3-pip python3-venv nodejs npm ripgrep fd-find less sudo \
-    openssh-client net-tools iputils-ping usbutils
+    git \
+    gh \
+    curl \
+    wget \
+    vim \
+    tmux \
+    htop \
+    tree \
+    jq \
+    unzip \
+    zip \
+    python3 \
+    python3-pip \
+    python3-venv \
+    build-essential \
+    openssh-client \
+    net-tools \
+    iputils-ping \
+ && apt-get clean \
+ && rm -rf /var/lib/apt/lists/*
 
-RUN pip3 install --break-system-packages aider-chat
-
-RUN npm install -g @anthropic-ai/claude-code
-
-RUN useradd -ms /bin/bash developer
-
+#
+# Trust mounted repositories
+#
 RUN git config --system --add safe.directory '*'
 
-USER developer
-WORKDIR /workspace
-CMD ["/bin/bash"]
+#
+# Developer prompt
+#
+RUN echo 'export USER=developer' >> /etc/profile.d/developer.sh \
+ && echo 'export PS1="developer@\\h:\\w\\$ "' >> /etc/profile.d/developer.sh
+
+USER abc

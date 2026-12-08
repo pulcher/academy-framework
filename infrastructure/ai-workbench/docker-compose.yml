@@ -1,43 +1,99 @@
 services:
-  ai-agent:
-    container_name: ai-agent
-    build:
-      context: .
-      dockerfile: Dockerfile
-    stdin_open: true
-    tty: true
-    environment:
-      OLLAMA_HOST: http://host.docker.internal:11434
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
-      OPENAI_API_KEY: ${OPENAI_API_KEY}
-      GITHUB_TOKEN: ${GITHUB_TOKEN}
-    volumes:
-      # Academy Framework Repository
-      - ../../:/workspace/academy-framework
 
-      # Workbench Data
-      - ./data:/workspace/data
+  ollama:
+    image: ollama/ollama:latest
 
-      # Optional Git Config
-      - ${USERPROFILE}/.gitconfig:/home/developer/.gitconfig:ro
+    container_name: ollama
+    hostname: ollama
 
-      # Optional SSH Keys
-      - ${USERPROFILE}/.ssh:/home/developer/.ssh:ro
-
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
-    working_dir: /workspace
     restart: unless-stopped
+
+    ports:
+      - "11434:11434"
+
+    volumes:
+      - ./data/ollama:/root/.ollama
+
+    networks:
+      - academy-network
+
+  ollama-init:
+    image: ollama/ollama:latest
+
+    container_name: ollama-init
+
+    depends_on:
+      - ollama
+
+    restart: "no"
+
+    environment:
+      OLLAMA_MODEL: ${OLLAMA_MODEL}
+
+    volumes:
+      - ./data/ollama:/root/.ollama
+      - ./scripts:/scripts
+
+    entrypoint:
+      - /bin/sh
+      - /scripts/bootstrap-ollama.sh
+
+    networks:
+      - academy-network
 
   open-webui:
     image: ghcr.io/open-webui/open-webui:main
+
     container_name: open-webui
+    hostname: open-webui
+
+    depends_on:
+      - ollama
+
+    restart: unless-stopped
+
     ports:
       - "3000:8080"
+
     environment:
-      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      OLLAMA_BASE_URL: http://ollama:11434
+
     volumes:
       - ./data/webui:/app/backend/data
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+
+    networks:
+      - academy-network
+
+  code-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: code-server
+    hostname: code-server
+
+    depends_on:
+      - ollama
+      - open-webui 
+
     restart: unless-stopped
+
+    ports:
+      - "8443:8443"
+
+    environment:
+      TZ: ${TZ}
+      PASSWORD: ${CODE_SERVER_PASSWORD}
+
+    volumes:
+      - ../../:/workspace/academy-framework
+      - ./data/code-server:/config
+
+    working_dir: /workspace/academy-framework
+
+    networks:
+      - academy-network
+
+networks:
+  academy-network:
+    driver: bridge
