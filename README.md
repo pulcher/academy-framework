@@ -3,8 +3,15 @@
 Academy Framework is an open-source system for building
 Git-native, AI-assisted learning academies.
 
-See:
+## Get started
 
-- QUICKSTART.md
-- PHILOSOPHY.md
-- COURSE.md
+- [QUICKSTART.md](QUICKSTART.md) — clone to running workbench
+- [SETUP.md](SETUP.md) — every setup script and what it does
+- [infrastructure/ai-workbench/README.md](infrastructure/ai-workbench/README.md)
+  — workbench setup paths, models, and API keys
+
+## Docs
+
+- [PHILOSOPHY.md](PHILOSOPHY.md)
+- [COURSE.md](COURSE.md)
+- `docs/` — architecture, authoring, and student guides
