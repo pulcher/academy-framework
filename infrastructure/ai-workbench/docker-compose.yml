@@ -84,6 +84,9 @@ services:
     environment:
       TZ: ${TZ}
       PASSWORD: ${CODE_SERVER_PASSWORD}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      GITHUB_TOKEN: ${GITHUB_TOKEN}
 
     volumes:
       - ../../:/workspace/academy-framework

@@ -1,23 +1,206 @@
-## AI Development Workbench
+# AI Development Workbench
 
-The Academy Framework includes a containerized AI development
-environment.
+The Academy Framework's workbench gives you a local AI-assisted
+development environment: Ollama for local models, Open WebUI for a
+chat interface, and VS Code (desktop or in-browser) for editing —
+plus AI CLI tools like Aider and Claude Code.
 
-Location:
+You have three ways to set it up. Pick one:
 
-infrastructure/ai-workbench
+| Path | Best for |
+|------|----------|
+| [Docker Compose](#option-a-docker-compose) | Isolated, reproducible stack |
+| [`setup_workbench.ps1`](#option-b-setup-script) | Guided native Windows install |
+| [Manual](#option-c-manual-setup) | Full control, no Docker |
 
-Features:
+> `docs/installer.ps1` is the baseline installer — it handles Git,
+> VS Code, Python, Ollama, Aider, and pulls the default model. Run it
+> first if you're starting from a clean machine, regardless of which
+> workbench path you choose below.
 
-- Aider
-- Claude Code
-- Open WebUI
-- Ollama Integration
-- GitHub CLI
-- Repository Mounting
+---
 
-Start:
+## Option A: Docker Compose
 
-```bash
+```powershell
 cd infrastructure/ai-workbench
 docker compose up -d
+```
+
+Services:
+
+| Service | Port | Purpose |
+|---------|------|---------|
+| Ollama | 11434 | Local model server |
+| Open WebUI | 3000 | Chat UI (`http://localhost:3000`) |
+| code-server | 8443 | VS Code in browser (`https://localhost:8443`) |
+
+The repo is mounted at `/workspace/academy-framework` inside
+code-server. Configuration lives in `.env` (copy it and fill in your
+keys — see [Bring your own API keys](#bring-your-own-api-keys)).
+
+## Option B: Setup Script
+
+From the repo root, in PowerShell:
+
+```powershell
+.\scripts\setup_workbench.ps1
+```
+
+Interactive wizard that installs Open WebUI (desktop app) and lets you
+pick an editor (VS Code desktop, or code-server inside WSL). It also
+verifies Ollama and the model are present. Check status any time with:
+
+```powershell
+.\scripts\setup_workbench.ps1 -Validate
+```
+
+## Option C: Manual Setup
+
+### 1. Prerequisites
+
+```powershell
+winget install Git.Git
+winget install Python.Python.3.12
+winget install Microsoft.VisualStudioCode
+winget install Ollama.Ollama
+```
+
+Or install Ollama from <https://ollama.com/download>.
+
+### 2. Start Ollama and pull a model
+
+Launch **Ollama** from the Start menu (it runs in the system tray),
+then in a terminal:
+
+```powershell
+ollama pull qwen2.5-coder:7b
+```
+
+Verify it's working:
+
+```powershell
+ollama run qwen2.5-coder:7b
+```
+
+Type a message and press Enter; `Ctrl+D` exits. You only need to pull
+a model once — Ollama keeps it locally.
+
+### 3. Install Open WebUI
+
+Desktop app (easiest):
+
+```powershell
+winget install OpenWebUI.OpenWebUI
+```
+
+Launch it from the Start menu. It finds Ollama at
+`http://localhost:11434` automatically — no configuration needed.
+Open <http://localhost:8080> in your browser.
+
+Prefer a pip install instead (more control, e.g. custom `DATA_DIR`
+and port)? See the
+[Open WebUI pip docs](https://github.com/open-webui/docs) — it
+requires Python 3.11 or 3.12 (not 3.13):
+
+```powershell
+py -3.12 -m venv open-webui-env
+.\open-webui-env\Scripts\activate
+python -m pip install open-webui
+$env:DATA_DIR=".\data"
+open-webui serve
+```
+
+### 4. Pick an editor
+
+- **VS Code desktop** — already installed above; open the repo folder.
+- **code-server in WSL** — code-server has no native Windows build.
+  Inside Ubuntu: download the standalone release from
+  <https://github.com/coder/code-server/releases>, unpack it, and run
+  `./bin/code-server`. The Windows repo is visible at
+  `/mnt/c/repos/academy-framework`.
+
+### 5. (Optional) AI CLI tools
+
+```powershell
+python -m pip install --upgrade aider-chat
+npm install -g @anthropic-ai/claude-code
+```
+
+---
+
+## Loading models
+
+Ollama is the default local runtime. Models live in the
+[Ollama library](https://ollama.com/library) — search it for models
+tagged for your use case (coding, chat, embeddings).
+
+```powershell
+ollama pull <model>      # download
+ollama run <model>       # chat in the terminal
+ollama list              # see what's installed
+ollama rm <model>        # delete one
+```
+
+Good starting points for a coding academy:
+
+| Model | Size | Notes |
+|-------|------|-------|
+| `qwen2.5-coder:7b` | ~4.7 GB | Default. Works on 16 GB machines. |
+| `qwen2.5-coder:14b` | ~9 GB | Noticeably better; wants 16–32 GB RAM. |
+| `qwen2.5-coder:32b` | ~20 GB | Best local quality; needs a serious GPU. |
+| `deepseek-coder-v2:16b` | ~8.9 GB | MoE — fast for its quality. |
+| `llama3.1:8b` | ~4.9 GB | General-purpose, not code-specialized. |
+| `devstral:24b` | ~14 GB | Mistral's coding model; strong agentic coding. |
+
+Rule of thumb: the number after the colon is parameter count; pick the
+largest that fits your RAM (leave ~4 GB for the OS). Open WebUI and
+Aider both see every pulled model automatically.
+
+You can run several — Ollama unloads idle ones to free memory.
+
+## Bring your own API keys
+
+Local Ollama models are free, but you can also point the tools at paid
+APIs. Keys are never committed — put them in
+`infrastructure/ai-workbench/.env` (Docker) or your shell environment
+(native).
+
+`.env` placeholders already exist for:
+
+```dotenv
+ANTHROPIC_API_KEY=
+OPENAI_API_KEY=
+GITHUB_TOKEN=
+```
+
+In Docker these are injected into the code-server container, so Aider
+and Claude Code inside it pick them up.
+
+### Per tool
+
+- **Aider** — uses LiteLLM, so it supports OpenAI, Anthropic, Google,
+  OpenRouter, Groq, and more:
+
+  ```powershell
+  $env:ANTHROPIC_API_KEY = "sk-ant-..."
+  aider --model anthropic/claude-sonnet-4-5
+  # or
+  $env:OPENAI_API_KEY = "sk-..."
+  aider --model openai/gpt-5
+  ```
+
+- **Claude Code** — set `ANTHROPIC_API_KEY`, or run `claude` and use
+  `/login` for a subscription login.
+
+- **Open WebUI** — *Settings → Connections* lets you add any
+  OpenAI-compatible endpoint (OpenAI, OpenRouter, Together, Groq,
+  local llama.cpp, etc.) with its own API key. Models from those
+  connections appear alongside your Ollama models in the picker.
+
+- **Ollama** — itself is free and local; no key needed. For hosted
+  Ollama Cloud models see <https://ollama.com>.
+
+Never paste keys into files that get committed. `.env` is the intended
+place for the Docker stack; for native installs prefer user-level
+environment variables (`setx` or System settings).
