@@ -27,6 +27,35 @@ cd infrastructure/ai-workbench
 docker compose up -d
 ```
 
+### First run
+
+The stack is pre-configured so you shouldn't need to change anything:
+
+- **Model pull** — `ollama-init` pulls `OLLAMA_MODEL` (default
+  `qwen2.5-coder:7b`, several GB). Watch progress live with:
+
+  ```powershell
+  docker compose logs -f ollama-init
+  ```
+
+  The container exits when the pull finishes; its logs remain
+  available via `docker compose logs ollama-init`.
+
+- **Open WebUI** — opens at <http://localhost:3000> as "Academy
+  Workbench". If `WEBUI_ADMIN_EMAIL` and `WEBUI_ADMIN_PASSWORD` are
+  set in `.env`, the admin account is created automatically on first
+  start (and signup is disabled). Otherwise you'll see a one-time
+  account-creation form. The pulled model is pre-selected in new
+  chats via `DEFAULT_MODELS`.
+
+- **code-server** — opens at <https://localhost:8443> straight into
+  `/workspace/academy-framework`. Password is `CODE_SERVER_PASSWORD`
+  from `.env`.
+
+To use a different model, set `OLLAMA_MODEL` in `.env` and re-run
+`docker compose up -d` — the init container pulls the new model.
+`DEFAULT_MODELS` follows `OLLAMA_MODEL` automatically.
+
 Services:
 
 | Service | Port | Purpose |

@@ -28,7 +28,7 @@ services:
     restart: "no"
 
     environment:
-      OLLAMA_MODEL: ${OLLAMA_MODEL}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5-coder:7b}
 
     volumes:
       - ./data/ollama:/root/.ollama
@@ -57,6 +57,11 @@ services:
 
     environment:
       OLLAMA_BASE_URL: http://ollama:11434
+      WEBUI_NAME: ${WEBUI_NAME:-Academy Workbench}
+      DEFAULT_MODELS: ${OLLAMA_MODEL:-qwen2.5-coder:7b}
+      WEBUI_ADMIN_EMAIL: ${WEBUI_ADMIN_EMAIL:-}
+      WEBUI_ADMIN_PASSWORD: ${WEBUI_ADMIN_PASSWORD:-}
+      WEBUI_ADMIN_NAME: ${WEBUI_ADMIN_NAME:-Academy Admin}
 
     volumes:
       - ./data/webui:/app/backend/data
@@ -84,6 +89,7 @@ services:
     environment:
       TZ: ${TZ}
       PASSWORD: ${CODE_SERVER_PASSWORD}
+      DEFAULT_WORKSPACE: /workspace/academy-framework
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
       OPENAI_API_KEY: ${OPENAI_API_KEY}
       GITHUB_TOKEN: ${GITHUB_TOKEN}
