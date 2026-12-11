@@ -180,7 +180,63 @@ open-webui serve
 npm install -g @anthropic-ai/claude-code
 ```
 
+### 6. (Optional) GPU acceleration — LM Studio
+
+Ollama in Docker runs on CPU. For GPU inference on Windows (Intel
+Arc via Vulkan, NVIDIA via CUDA):
+
+```powershell
+winget install ElementLabs.LMStudio
+```
+
+In LM Studio, download `qwen2.5-coder-7b-instruct` (Q4_K_M GGUF),
+load it, and start the server from the **Developer** tab (port
+1234). Then point Open WebUI at it — **Admin Settings →
+Connections → + OpenAI API**:
+
+- Docker: `http://host.docker.internal:1234/v1`
+- pip/native install: `http://localhost:1234/v1`
+
+Any string works as the API key. The compose stack already
+pre-configures the Docker URL via `OPENAI_API_BASE_URLS`.
+
+Prefer automation? `.\scripts\setup_lmstudio.ps1` does the install,
+model download, server start, and autostart registration for you —
+see [GPU acceleration with LM Studio](#gpu-acceleration-with-lm-studio).
+
 ---
+
+## GPU acceleration with LM Studio
+
+Ollama inside Docker runs on **CPU** — Intel Arc GPUs aren't supported
+by Docker Desktop's GPU passthrough or Ollama's container build. For
+GPU inference on Windows, run LM Studio (Vulkan backend, which
+supports Intel Arc) alongside the stack:
+
+```powershell
+.\scripts\setup_lmstudio.ps1
+```
+
+The script installs LM Studio, downloads
+`qwen2.5-coder-7b-instruct` (Q4_K_M GGUF), starts the local server on
+port 1234, and can register a logon task so it auto-starts. Check
+status anytime with `-Validate`.
+
+Open WebUI is pre-configured to use it:
+`OPENAI_API_BASE_URLS=http://host.docker.internal:1234/v1` —
+`host.docker.internal` lets the container reach services on the
+Windows host. The LM Studio model appears in the chat model picker
+next to the Ollama models, and the **Academy Repo** tools work with
+it the same way.
+
+> `OPENAI_API_BASE_URLS`/`OPENAI_API_KEYS` are persisted on first
+> WebUI start. If your stack already ran before this was added, add
+> the connection once in **Admin Settings → Connections**
+> (`http://host.docker.internal:1234/v1`, any API key), or start once
+> with `RESET_CONFIG_ON_START=True` in the open-webui environment.
+
+Keep the Ollama container running — Open WebUI still uses it for
+embeddings/RAG even when you chat through LM Studio.
 
 ## Loading models
 

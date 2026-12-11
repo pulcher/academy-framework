@@ -591,6 +591,28 @@ function Invoke-EditorStep {
     }
 }
 
+function Invoke-LMStudioStep {
+
+    Write-Section "Step 4 - GPU inference (optional)"
+
+    Write-Host "  Ollama in Docker runs on CPU. LM Studio can use your"
+    Write-Host "  GPU (Intel Arc via Vulkan, NVIDIA via CUDA) for much"
+    Write-Host "  faster inference."
+    Write-Host ""
+
+    if (-not (Confirm-Step "Set up LM Studio now?")) {
+        return
+    }
+
+    $script = Join-Path $PSScriptRoot "setup_lmstudio.ps1"
+    if (Test-Path $script) {
+        & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $script
+    }
+    else {
+        Write-Warn "setup_lmstudio.ps1 not found next to this script."
+    }
+}
+
 function Show-Summary {
 
     Write-Section "Done"
@@ -652,6 +674,7 @@ try {
 
     Invoke-OpenWebUISetup
     Invoke-EditorStep
+    Invoke-LMStudioStep
 
     Show-Summary
 }

@@ -9,7 +9,8 @@ Windows machine to a running AI workbench.
 |--------|----------|--------------|
 | `installer.ps1` | `docs/installer.ps1` | Baseline workstation: Git, VS Code, Python 3.12, Ollama, qwen model, `~/academy-workspace`. Flags: `-Repair`, `-Validate`, `-Doctor`, `-Diagnostics`. |
 | `bootstrap_academy_framework.ps1` | `scripts/` | Idempotent repo scaffolder — creates the docs/templates/scripts skeleton. Only needed if files are missing. |
-| `setup_workbench.ps1` | `scripts/` | Interactive wizard for the workbench layer installer.ps1 doesn't cover: Open WebUI desktop + editor (VS Code or code-server in WSL). `-Validate` for a read-only health check. |
+| `setup_workbench.ps1` | `scripts/` | Interactive wizard for the workbench layer installer.ps1 doesn't cover: Open WebUI desktop + editor (VS Code or code-server in WSL), optional LM Studio GPU setup. `-Validate` for a read-only health check. |
+| `setup_lmstudio.ps1` | `scripts/` | Optional GPU inference: installs LM Studio, downloads a GGUF coding model, starts the OpenAI-compatible server on :1234, registers autostart. `-Validate` for status. |
 
 > Note: `installer.ps1` lives under `docs/` for historical reasons —
 > it's still the baseline installer, not documentation.

@@ -66,6 +66,9 @@ services:
       - ollama
       - repo-tools
 
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
     restart: unless-stopped
 
     ports:
@@ -78,6 +81,8 @@ services:
       WEBUI_ADMIN_EMAIL: ${WEBUI_ADMIN_EMAIL:-}
       WEBUI_ADMIN_PASSWORD: ${WEBUI_ADMIN_PASSWORD:-}
       WEBUI_ADMIN_NAME: ${WEBUI_ADMIN_NAME:-Academy Admin}
+      OPENAI_API_BASE_URLS: ${OPENAI_API_BASE_URLS:-http://host.docker.internal:1234/v1}
+      OPENAI_API_KEYS: ${OPENAI_API_KEYS:-lm-studio}
       TOOL_SERVER_CONNECTIONS: '[{"type":"openapi","url":"http://repo-tools:8000","spec_type":"url","spec":"","path":"http://repo-tools:8000/openapi.json","auth_type":"none","key":"","config":{"enable":true},"info":{"id":"academy-repo","name":"Academy Repo","description":"Read, write, search, and edit files in the academy-framework repository"}}]'
 
     volumes:
