@@ -41,6 +41,21 @@ services:
     networks:
       - academy-network
 
+  repo-tools:
+    build:
+      context: ./repo-tools
+
+    container_name: repo-tools
+    hostname: repo-tools
+
+    restart: unless-stopped
+
+    volumes:
+      - ../../:/workspace/academy-framework
+
+    networks:
+      - academy-network
+
   open-webui:
     image: ghcr.io/open-webui/open-webui:main
 
@@ -49,6 +64,7 @@ services:
 
     depends_on:
       - ollama
+      - repo-tools
 
     restart: unless-stopped
 
@@ -62,9 +78,11 @@ services:
       WEBUI_ADMIN_EMAIL: ${WEBUI_ADMIN_EMAIL:-}
       WEBUI_ADMIN_PASSWORD: ${WEBUI_ADMIN_PASSWORD:-}
       WEBUI_ADMIN_NAME: ${WEBUI_ADMIN_NAME:-Academy Admin}
+      TOOL_SERVER_CONNECTIONS: '[{"type":"openapi","url":"http://repo-tools:8000","spec_type":"url","spec":"","path":"http://repo-tools:8000/openapi.json","auth_type":"none","key":"","config":{"enable":true},"info":{"id":"academy-repo","name":"Academy Repo","description":"Read, write, search, and edit files in the academy-framework repository"}}]'
 
     volumes:
       - ./data/webui:/app/backend/data
+      - ../../:/workspace/academy-framework
 
     networks:
       - academy-network

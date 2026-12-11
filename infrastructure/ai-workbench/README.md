@@ -52,6 +52,30 @@ The stack is pre-configured so you shouldn't need to change anything:
   `/workspace/academy-framework`. Password is `CODE_SERVER_PASSWORD`
   from `.env`.
 
+Both services mount this repository read-write at
+`/workspace/academy-framework`, so changes made inside either
+container land directly in your local checkout.
+
+### Editing the repo from Open WebUI
+
+The `repo-tools` service exposes an OpenAPI tool server (source in
+`repo-tools/`) with five tools: `repo_list_directory`,
+`repo_read_file`, `repo_write_file`, `repo_edit_file`, and
+`repo_search_files`. Open WebUI picks it up automatically as the
+**Academy Repo** tool server via `TOOL_SERVER_CONNECTIONS` — enable it
+per-chat in the model's tool selector and the model can read, write,
+search, and edit files in the repo.
+
+All paths are confined to the repo root; `repo_edit_file` requires an
+exact string match and refuses ambiguous replacements unless
+`replace_all` is set.
+
+> `TOOL_SERVER_CONNECTIONS` is a persisted config — it's saved on
+> first start. If you already ran the stack before this feature
+> existed, either add the connection once in **Admin Settings → Tool
+> Servers**, or start once with `RESET_CONFIG_ON_START=True` in the
+> open-webui environment.
+
 To use a different model, set `OLLAMA_MODEL` in `.env` and re-run
 `docker compose up -d` — the init container pulls the new model.
 `DEFAULT_MODELS` follows `OLLAMA_MODEL` automatically.
@@ -62,6 +86,7 @@ Services:
 |---------|------|---------|
 | Ollama | 11434 | Local model server |
 | Open WebUI | 3000 | Chat UI (`http://localhost:3000`) |
+| repo-tools | — (internal) | OpenAPI file tools for the repo |
 | code-server | 8443 | VS Code in browser (`https://localhost:8443`) |
 
 The repo is mounted at `/workspace/academy-framework` inside
