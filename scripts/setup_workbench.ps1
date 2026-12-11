@@ -5,7 +5,7 @@
 .DESCRIPTION
     Interactive wizard that finishes setting up the AI workbench on a
     native Windows machine. installer.ps1 handles Git, Python, Ollama,
-    aider and the model; this script covers what the docker-compose
+    the model; this script covers what the docker-compose
     stack provided on top of that:
 
       - Open WebUI (desktop app, talks to Ollama on localhost:11434)

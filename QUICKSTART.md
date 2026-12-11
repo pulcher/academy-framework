@@ -13,7 +13,7 @@ cd academy-framework
 
 ### Path A — Automated (recommended)
 
-Run the baseline installer first (Git, Python, Ollama, Aider, model):
+Run the baseline installer first (Git, Python, Ollama, model):
 
 ```powershell
 .\docs\installer.ps1

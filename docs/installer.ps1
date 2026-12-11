@@ -169,10 +169,6 @@ function Test-Ollama {
     return (Test-Executable "ollama")
 }
 
-function Test-Aider {
-    return (Test-Executable "aider")
-}
-
 function Test-WSL {
 
     $Feature = Get-CimInstance `
@@ -272,23 +268,6 @@ function Install-Ollama {
     }
 }
 
-function Install-Aider {
-
-    if (-not (Test-Pip)) {
-
-        throw "pip not installed"
-    }
-
-    if (-not (Test-Aider)) {
-
-        python -m pip install `
-            --upgrade `
-            aider-chat
-
-        Refresh-Environment
-    }
-}
-
 function Ensure-WSL {
 
     if (-not (Test-WindowsOS) -or (Test-WSL)) {
@@ -344,7 +323,7 @@ Your local AI workstation is ready.
 
 Try:
 
-aider --model ollama/qwen2.5-coder:7b
+ollama run qwen2.5-coder:7b
 "@ | Set-Content $Readme
     }
 }
@@ -361,7 +340,6 @@ function Get-HealthReport {
         Pip      = Test-Pip
         VSCode   = Test-VSCode
         Ollama   = Test-Ollama
-        Aider    = Test-Aider
         Model    = Test-QwenModel
         Internet = Test-Internet
     }
@@ -480,10 +458,6 @@ function Invoke-Doctor {
         Write-Host "[!] Ollama missing"
     }
 
-    if (-not (Test-Aider)) {
-        Write-Host "[!] Aider missing"
-    }
-
     if (-not (Test-QwenModel)) {
         Write-Host "[!] qwen model missing"
     }
@@ -532,7 +506,6 @@ try {
     Refresh-Environment
 
     Install-Ollama
-    Install-Aider
     Install-Model
 
     Create-Workspace

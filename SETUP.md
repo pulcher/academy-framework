@@ -7,7 +7,7 @@ Windows machine to a running AI workbench.
 
 | Script | Location | What it does |
 |--------|----------|--------------|
-| `installer.ps1` | `docs/installer.ps1` | Baseline workstation: Git, VS Code, Python 3.12, Ollama, Aider, qwen model, `~/academy-workspace`. Flags: `-Repair`, `-Validate`, `-Doctor`, `-Diagnostics`. |
+| `installer.ps1` | `docs/installer.ps1` | Baseline workstation: Git, VS Code, Python 3.12, Ollama, qwen model, `~/academy-workspace`. Flags: `-Repair`, `-Validate`, `-Doctor`, `-Diagnostics`. |
 | `bootstrap_academy_framework.ps1` | `scripts/` | Idempotent repo scaffolder — creates the docs/templates/scripts skeleton. Only needed if files are missing. |
 | `setup_workbench.ps1` | `scripts/` | Interactive wizard for the workbench layer installer.ps1 doesn't cover: Open WebUI desktop + editor (VS Code or code-server in WSL). `-Validate` for a read-only health check. |
 

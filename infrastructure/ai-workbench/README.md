@@ -3,7 +3,7 @@
 The Academy Framework's workbench gives you a local AI-assisted
 development environment: Ollama for local models, Open WebUI for a
 chat interface, and VS Code (desktop or in-browser) for editing —
-plus AI CLI tools like Aider and Claude Code.
+plus AI CLI tools like Claude Code.
 
 You have three ways to set it up. Pick one:
 
@@ -14,7 +14,7 @@ You have three ways to set it up. Pick one:
 | [Manual](#option-c-manual-setup) | Full control, no Docker |
 
 > `docs/installer.ps1` is the baseline installer — it handles Git,
-> VS Code, Python, Ollama, Aider, and pulls the default model. Run it
+> VS Code, Python, Ollama, and pulls the default model. Run it
 > first if you're starting from a clean machine, regardless of which
 > workbench path you choose below.
 
@@ -177,7 +177,6 @@ open-webui serve
 ### 5. (Optional) AI CLI tools
 
 ```powershell
-python -m pip install --upgrade aider-chat
 npm install -g @anthropic-ai/claude-code
 ```
 
@@ -208,8 +207,8 @@ Good starting points for a coding academy:
 | `devstral:24b` | ~14 GB | Mistral's coding model; strong agentic coding. |
 
 Rule of thumb: the number after the colon is parameter count; pick the
-largest that fits your RAM (leave ~4 GB for the OS). Open WebUI and
-Aider both see every pulled model automatically.
+largest that fits your RAM (leave ~4 GB for the OS). Open WebUI sees
+every pulled model automatically.
 
 You can run several — Ollama unloads idle ones to free memory.
 
@@ -228,21 +227,10 @@ OPENAI_API_KEY=
 GITHUB_TOKEN=
 ```
 
-In Docker these are injected into the code-server container, so Aider
-and Claude Code inside it pick them up.
+In Docker these are injected into the code-server container, so
+Claude Code inside it picks them up.
 
 ### Per tool
-
-- **Aider** — uses LiteLLM, so it supports OpenAI, Anthropic, Google,
-  OpenRouter, Groq, and more:
-
-  ```powershell
-  $env:ANTHROPIC_API_KEY = "sk-ant-..."
-  aider --model anthropic/claude-sonnet-4-5
-  # or
-  $env:OPENAI_API_KEY = "sk-..."
-  aider --model openai/gpt-5
-  ```
 
 - **Claude Code** — set `ANTHROPIC_API_KEY`, or run `claude` and use
   `/login` for a subscription login.
