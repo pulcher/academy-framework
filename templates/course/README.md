@@ -20,6 +20,17 @@ prerequisites, relevant experience, and tools they are expected to have.
 What will learners be able to demonstrate or produce by the end? State
 an observable capability or artifact.
 
+### Target Total Time
+
+How much learner time should the complete course take, including
+activities and assessment? If this is not known, ask before finalizing
+the course plan.
+
+### Planned Number of Stages
+
+How many stages should the course have? Propose a number based on the
+learning outcomes, then confirm it before creating stage files.
+
 ### Constraints and Assumptions
 
 List time, format, tooling, accessibility, or other constraints. Record
@@ -39,9 +50,9 @@ By the end of the course, learners can:
 
 ## Course Path
 
-| Order | Stage | Stage goal | Evidence of completion |
-|-------|-------|------------|------------------------|
-| 1 | <Stage name> | <What learners will learn or practice> | <Demonstrable evidence> |
+| Order | Stage | Stage goal | Estimated time | Evidence of completion |
+|-------|-------|------------|----------------|------------------------|
+| 1 | <Stage name> | <What learners will learn or practice> | <Duration> | <Demonstrable evidence> |
 
 ## Final Assessment
 

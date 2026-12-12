@@ -13,8 +13,9 @@ Use the course template as the course-level brief and map:
    demonstrate.
 3. **Learning outcomes** — measurable steps that bridge the starting
    expectation to the end result.
-4. **Stages** — ordered milestones, each with a goal, deliverables, and
-   completion criteria.
+4. **Stages** — an agreed number of ordered milestones, each with an
+   estimated duration, entry requirements, activities, deliverables,
+   and completion criteria.
 5. **Lessons and projects** — lessons teach and practice the outcomes;
    projects provide evidence that learners can apply them.
 6. **Assessment** — define what evidence demonstrates each outcome and
@@ -24,6 +25,11 @@ Keep the course overview in its course `README.md`. Give each stage its
 own `README.md`, and use the lesson and project templates for their
 respective materials. Stages should build on earlier ones, and the final
 stage should lead directly to the stated end result.
+
+Before filling a stage template, confirm its duration, ordered
+activities and their durations, entry requirements, and completion
+evidence. Ask about missing details rather than silently making them up;
+ensure stage estimates fit the course's target total time.
 
 ## Designing or adapting a course
 

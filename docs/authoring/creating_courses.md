@@ -13,14 +13,19 @@ course directory and fill in:
   when they begin, including prerequisites and available tools.
 - **End-result goal:** what learners will be able to demonstrate or
   produce when they finish. Make this observable and specific.
-- **Audience and constraints:** who the course is for, time or format
-  limits, and any required tools or context.
+- **Total time and stage count:** how much learner time the whole course
+  should take and the planned number of stages. Propose a stage count
+  based on the outcomes and confirm it before creating stage files.
+- **Audience and constraints:** who the course is for, format limits,
+  and any required tools or context.
 - **Mode:** whether this is a new course or an update. For an update,
   identify the existing course materials and anything that must be
   preserved.
 
 If either anchor is unclear, resolve it before laying out stages. Avoid
 filling gaps with unstated assumptions; list assumptions in the brief.
+Ask about missing time or stage-count details instead of silently
+choosing them.
 
 ## 2. Map the gap
 
@@ -32,9 +37,21 @@ or remove.
 
 ## 3. Lay out the course
 
-Organize the path into ordered stages. Each stage should have a clear
-goal, deliverables, and completion criteria. Place lessons and projects
-under the stage they support:
+Organize the path into the agreed number of ordered stages and allocate
+the total course time across them. Before filling in each stage
+placeholder, ask and confirm:
+
+- the stage's estimated time;
+- which activities it includes, in what order, and how long each takes;
+- what learners must know, complete, or have available before starting
+  the stage; and
+- what deliverables and evidence are required to complete the stage.
+
+If a detail is not yet known, leave it marked as unresolved and ask
+before treating the stage as complete. Stage times should fit the total
+course estimate. Each stage should have a clear goal, deliverables, and
+completion criteria. Place lessons and projects under the stage they
+support:
 
 ```text
 <course>/
@@ -49,8 +66,8 @@ under the stage they support:
 Use the files in `templates/` as the starting point:
 
 - `templates/course/README.md` — course brief and course-level plan
-- `templates/stage/README.md` — stage goal, deliverables, completion
-  criteria
+- `templates/stage/README.md` — stage goal, timing, entry requirements,
+  activities, deliverables, and completion criteria
 - `templates/lesson/README.md` — lesson objectives, concepts, exercises,
   next steps
 - `templates/project/README.md` — project goal, requirements,
