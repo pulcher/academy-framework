@@ -14,4 +14,5 @@ Git-native, AI-assisted learning academies.
 
 - [PHILOSOPHY.md](PHILOSOPHY.md)
 - [COURSE.md](COURSE.md)
+- [Creating or updating courses](docs/authoring/creating_courses.md)
 - `docs/` — architecture, authoring, and student guides
